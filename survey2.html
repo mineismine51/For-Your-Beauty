@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Your Beauty - 설문</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: beige;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 520px;
+      background: white;
+      padding: 28px;
+      margin: 30px 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .linkBtn {
+      border: 1px solid #ddd;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    p.desc {
+      margin: 0 0 18px;
+      color: #555;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    h3 {
+      margin: 18px 0 10px;
+      font-size: 16px;
+    }
+
+    .block {
+      margin-top: 12px;
+    }
+
+    .label {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #222;
+      font-weight: 700;
+    }
+
+    .btnRow {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 선택 버튼 기본 */
+    .choiceBtn {
+      background: white;
+      color: black;
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* 선택된 버튼 */
+    .choiceBtn.selected {
+      background: black;
+      color: white;
+      border-color: black;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .radioRow label {
+      margin-right: 12px;
+      font-size: 14px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 18px 0;
+    }
+
+    .submitBtn {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #111;
+      border-radius: 12px;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 18px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #777;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <button class="linkBtn" onclick="goHome()">← 처음으로</button>
+      <span style="font-size:12px; color:#777;">For Your Beauty</span>
+    </div>
+
+    <h1>스킨케어 추천 설문</h1>
+    <p class="desc">
+      피부 타입과 고민, 선호 조건을 바탕으로 추천 정확도를 높이기 위한 설문입니다.
+    </p>
+
+    <hr>
+
+    <h3>1) 방문 목적</h3>
+    <div class="block">
+      <div class="btnRow" id="purposeButtons">
+        <button class="choiceBtn" type="button" onclick="selectSingle('purpose', this)">구매</button>
+        <button class="choiceBtn" type="button" onclick="selectSingle('purpose', this)">구경</button>
+        <button class="choiceBtn" type="button" onclick="selectSingle('purpose', this)">선물</button>
+        <button class="choiceBtn" type="button" onclick="selectSingle('purpose', this)">기타</button>
+      </div>
+    </div>
+
+    <hr>
+
+    <h3>2) 기본 정보</h3>
+
+    <div class="block">
+      <div class="label">성별</div>
+      <div class="radioRow">
+        <label><input type="radio" name="gender" onchange="setGender('여성')"> 여성</label>
+        <label><input type="radio" name="gender" onchange="setGender('남성')"> 남성</label>
+        <label><input type="radio" name="gender" onchange="setGender('기타/응답안함')"> 기타/응답안함</label>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="label">연령대</div>
+      <select onchange="setAge(this.value)">
+        <option value="">선택</option>
+        <option value="10대">10대</option>
+        <option value="20대">20대</option>
+        <option value="30대">30대</option>
+        <option value="40대">40대</option>
+        <option value="50대 이상">50대 이상</option>
+      </select>
+    </div>
+
+    <hr>
+
+    <h3>3) 피부 정보</h3>
+
+    <div class="block">
+      <div class="label">피부 타입 (복수 선택 가능)</div>
+      <div class="btnRow" id="skinTypeButtons">
+        <button class="choiceBtn" type="button" onclick="toggleMulti('skinTypes', this)">건성</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('skinTypes', this)">지성</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('skinTypes', this)">복합성</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('skinTypes', this)">민감성</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="label">피부 고민 (복수 선택 가능)</div>
+      <div class="btnRow" id="concernButtons">
+        <button class="choiceBtn" type="button" onclick="toggleMulti('concerns', this)">트러블</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('concerns', this)">보습</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('concerns', this)">미백</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('concerns', this)">주름</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('concerns', this)">진정</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('concerns', this)">모공</button>
+      </div>
+    </div>
+
+    <hr>
+
+    <h3>4) 선호 조건</h3>
+
+    <div class="block">
+      <div class="label">선호 성분/속성 (복수 선택 가능)</div>
+      <div class="btnRow" id="ingredientButtons">
+        <button class="choiceBtn" type="button" onclick="toggleMulti('ingredients', this)">저자극</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('ingredients', this)">비건</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('ingredients', this)">향료 없음</button>
+        <button class="choiceBtn" type="button" onclick="toggleMulti('ingredients', this)">알코올 프리</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="label">선호 브랜드 (선택)</div>
+      <input type="text" placeholder="예: 아누아, 라운드랩, 닥터지..." oninput="setBrand(this.value)" />
+    </div>
+
+    <button class="submitBtn" type="button" onclick="submitSurvey()">제출하기</button>
+    <div id="resultBox" style="display:none; margin-top:18px; padding:14px; border:1px solid #eee; border-radius: 12px; background:#fafafa;">
+        <div style="font-weight:800; margin-bottom: 8px;">제출결과</div>
+        <pre id="resultText" style="margin:0; white-space: pre-wrap; font-size: 13px; line-height:1.5;"></pre>
+  </div>
+
+  <script>
+    // ✅ 설문 데이터 저장 공간
+    const surveyData = {
+      purpose: "",
+      gender: "",
+      age: "",
+      skinTypes: [],
+      concerns: [],
+      ingredients: [],
+      brand: ""
+    };
+
+    // ✅ 홈으로 이동
+    function goHome() {
+      window.location.href = "index.html";
+    }
+
+    // ✅ 단일 선택(방문 목적)
+    function selectSingle(key, btn) {
+      // 같은 그룹 내 버튼을 전부 해제
+      const parent = btn.parentElement;
+      const buttons = parent.querySelectorAll("button");
+      buttons.forEach(b => b.classList.remove("selected"));
+
+      // 현재 버튼 선택
+      btn.classList.add("selected");
+      surveyData[key] = btn.innerText;
+
+      console.log("현재 데이터:", surveyData);
+    }
+
+    // ✅ 라디오/셀렉트 값 저장
+    function setGender(val) {
+      surveyData.gender = val;
+      console.log("현재 데이터:", surveyData);
+    }
+
+    function setAge(val) {
+      surveyData.age = val;
+      console.log("현재 데이터:", surveyData);
+    }
+
+    function setBrand(val) {
+      surveyData.brand = val.trim();
+    }
+
+    // ✅ 복수 선택 토글(피부타입/고민/성분)
+    function toggleMulti(key, btn) {
+      const value = btn.innerText;
+
+      if (surveyData[key].includes(value)) {
+        surveyData[key] = surveyData[key].filter(v => v !== value);
+        btn.classList.remove("selected");
+      } else {
+        surveyData[key].push(value);
+        btn.classList.add("selected");
+      }
+
+      console.log("현재 데이터:", surveyData);
+    }
+
+    function submitSurvey() {
+  // ✅ 현재 응답 1건 만들기
+        const oneResponse = {
+            submittedAt: new Date().toISOString(),
+            ...surveyData
+        };
+
+  // ✅ 전체 누적 저장
+        const key = "fyb_responses";
+        const prev = JSON.parse(localStorage.getItem(key) || "[]");
+        prev.push(oneResponse);
+        localStorage.setItem(key, JSON.stringify(prev));
+
+  // ✅ 방금 제출한 최신 데이터 따로 저장
+        localStorage.setItem("fyb_last_response", JSON.stringify(oneResponse));
+
+  // ✅ 결과 페이지로 이동
+        window.location.href = "results.html";
+    }
+  </script>
+</body>
+</html>

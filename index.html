@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html land="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Your Beauty</title>
+
+    <style>
+        body{
+            font-family:Arial, Helvetica, sans-serif;
+            background-color: beige;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 560px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .agree {
+            margin-bottom: 24px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: black;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>For Your Beauty</h1>
+
+        <p>
+            안녕하세요 올리브영 Crew 김민혜입니다!<br/>
+            고객님을 더 알아가고자 For Your Beauty를 런칭하게 되었어요<br/>
+            피부 타입과 관심 정보 기반으로 더 정확한 제품 안내를 드리겠습니다🫒
+        </p>
+
+        <div class="'agree">
+            <label>
+                <input type="checkbox" id="agreeCheck" />
+                개인정보 수집 및 활용에 동의합니다.
+            </label>
+        </div>
+
+        <button id="startBtn" disabled style="margin-top:32px;">시작하기</button>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById("agreeCheck");
+        const button = document.getElementById("startBtn");
+
+        checkbox.addEventListener("change", () => {
+            button.disabled = !checkbox.checked;
+        });
+
+        button.addEventListener("click", () => {
+            window.location.href = "survey2.html";
+        });
+    </script>
+</body>
+</html>
